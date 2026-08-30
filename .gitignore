@@ -54,6 +54,7 @@ uploads/*
 !uploads/.gitkeep
 
 # Node.js & Next.js Frontend
+/package-lock.json
 node_modules/
 client/node_modules/
 client/.next/
