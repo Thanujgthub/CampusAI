@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: campusai-backend
+    runtime: python
+    buildCommand: pip install -r server/requirements.txt
+    startCommand: uvicorn server.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: CampusAI
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.6-flash
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: VECTOR_DIMENSIONS
+        value: "768"
+      - key: SIMILARITY_THRESHOLD
+        value: "0.20"
+      - key: TOP_K
+        value: "8"
+      - key: JWT_EXPIRY_MINUTES
+        value: "1440"
+      - key: PASSWORD_HASH_ROUNDS
+        value: "12"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: CLIENT_URL
+        sync: false
