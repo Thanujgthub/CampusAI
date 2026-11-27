@@ -38,6 +38,7 @@ env.bak/
 venv.bak/
 
 # Testing & Cache
+.local-run/
 .pytest_cache/
 .coverage
 htmlcov/
